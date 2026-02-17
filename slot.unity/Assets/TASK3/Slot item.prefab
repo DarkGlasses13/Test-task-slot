@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8476804253260025589}
   - component: {fileID: 5383988997266421660}
   - component: {fileID: 4621289011359924488}
+  - component: {fileID: 4791089771035792073}
   m_Layer: 5
   m_Name: Slot item
   m_TagString: Untagged
@@ -65,9 +66,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 1161201145128540330, guid: d1a0b2c8159d94849beceb45f294627a,
+    type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -75,3 +77,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4791089771035792073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1379900855769228078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7943be1c6b41608abcd738b46933dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TASK3.SlotItemView
+  _iconImage: {fileID: 4621289011359924488}
+  _icons:
+  - {fileID: 1161201145128540330, guid: d1a0b2c8159d94849beceb45f294627a, type: 3}
+  - {fileID: 2130535880278150251, guid: d1a0b2c8159d94849beceb45f294627a, type: 3}
+  - {fileID: 184950751378207249, guid: d1a0b2c8159d94849beceb45f294627a, type: 3}
+  - {fileID: 1202984965197363600, guid: d1a0b2c8159d94849beceb45f294627a, type: 3}

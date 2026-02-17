@@ -10,22 +10,20 @@ namespace TASK3
         [Enter]
         private void EnterThis()
         {
-            Log.Debug($"{Parent.CurrentStateName} ENTER");
-            Model.Set("BtnStartEnable", false);
-            Model.Set("BtnStopEnable", false);
-            Settings.Model.Set("IsSlotRunning", false);
+            Log.Debug($"{Parent?.CurrentStateName} ENTER");
+            Model?.Set("BtnStartEnable", false);
+            Model?.Set("BtnStopEnable", false);
+            Settings.Model?.Set("IsSlotRunning", false);
+            Model?.EventManager?.Invoke("IsSlotRunningChanged");
         }
 
-        [Bind("ReelStopComplete")]
-        private void OnReelStopComplete()
-        {
-            Parent.Change("Idle");
-        }
+        [Bind("ViewStopedCompletely")]
+        private void OnViewStoppedCompletely() => Parent?.Change("Idle");
 
         [Exit]
         private void ExitThis()
         {
-            Log.Debug($"{Parent.CurrentStateName} EXIT");
+            Log.Debug($"{Parent?.CurrentStateName} EXIT");
         }
     }
 }

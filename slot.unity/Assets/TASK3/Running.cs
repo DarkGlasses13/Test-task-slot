@@ -16,22 +16,22 @@ namespace TASK3
         [One(1f)]
         private void AllowStopAndRun()
         {
-            Model.Set("BtnStartEnable", false);
-            Model.Set("BtnStopEnable", true);
-            Log.Debug($"{Parent.CurrentStateName} Allow stop & run");
+            Model?.Set("BtnStartEnable", false);
+            Model?.Set("BtnStopEnable", true);
+            Log.Debug($"{Parent?.CurrentStateName} Allow stop & run");
         }
 
         [Bind("OnBtn")]
         private void OnBtn(string btnName)
         {
             if (btnName == "Stop")
-                Parent.Change("Stopping");
+                Parent?.Change("Stopping");
         }
 
         [Exit]
         private void ExitThis()
         {
-            Log.Debug($"{Parent.CurrentStateName} EXIT");
+            Log.Debug($"{Parent?.CurrentStateName} EXIT");
         }
     }
 }

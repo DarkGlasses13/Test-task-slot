@@ -9,17 +9,15 @@ namespace TASK3
         [Enter]
         private void EnterThis()
         {
-            Model.Set("BtnStartEnable", false);
-            Model.Set("BtnStopEnable", false);
-            Settings.Model.Set("IsSlotRunning", true);
+            Model?.Set("BtnStartEnable", false);
+            Model?.Set("BtnStopEnable", false);
+            Model?.Set("IsSlotRunning", true);
+            Model?.EventManager?.Invoke("IsSlotRunningChanged");
             Log.Debug($"{Parent.CurrentStateName} ENTER");
         }
 
-        [One(3f)]
-        private void ChangeToRunning()
-        {
-            Parent.Change("Running");
-        }
+        [One(1f)]
+        private void ChangeToRunning() => Parent.Change("Running");
 
         [Exit]
         private void ExitThis()

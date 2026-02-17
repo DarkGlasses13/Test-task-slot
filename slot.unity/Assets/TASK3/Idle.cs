@@ -10,8 +10,9 @@ namespace TASK3
         [Enter]
         private void EnterThis()
         {
-            Model.Set("BtnStartEnable", true);
-            Model.Set("BtnStopEnable", false);
+            Model?.Set("BtnStartEnable", true);
+            Model?.Set("BtnStopEnable", false);
+            Model?.Set("IsSlotRunning", false);
             Log.Debug($"{Parent.CurrentStateName} ENTER");
         }
 
@@ -19,13 +20,13 @@ namespace TASK3
         private void OnBtn(string btnName)
         {
             if (btnName == "Start")
-                Parent.Change("Starting");
+                Parent?.Change("Starting");
         }
 
         [Exit]
         private void ExitThis()
         {
-            Log.Debug($"{Parent.CurrentStateName} EXIT");
+            Log.Debug($"{Parent?.CurrentStateName} EXIT");
         }
     }
 }

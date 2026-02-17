@@ -1,5 +1,6 @@
 ﻿using AxGrid;
 using AxGrid.FSM;
+using AxGrid.Model;
 
 namespace TASK3
 {
@@ -9,15 +10,19 @@ namespace TASK3
         [Enter]
         private void EnterThis()
         {
-            Settings.Model.Set("IsSlotRunning", false);
-            Parent.Change("Idle");
+            Model?.Set("BtnStartEnable", false);
+            Model?.Set("BtnStopEnable", false);
+            Model?.Set("IsSlotRunning", false);
             Log.Debug($"{Parent.CurrentStateName} ENTER");
         }
+
+        [Bind("ViewInitialized")]
+        private void OnViewInitialized() => Parent?.Change("Idle");
 
         [Exit]
         private void ExitThis()
         {
-            Log.Debug($"{Parent.CurrentStateName} EXIT");
+            Log.Debug($"{Parent?.CurrentStateName} EXIT");
         }
     }
 }
