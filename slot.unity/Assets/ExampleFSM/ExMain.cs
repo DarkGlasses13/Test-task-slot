@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace ExampleFSM
 {
-    public class ExMain : MonoBehaviourExtBind
+    public class ExMain : MonoBehaviourExt2DBind
     {
         [OnAwake]
         private void AwakeThis()
