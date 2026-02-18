@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace TASK3
 {
@@ -10,6 +9,8 @@ namespace TASK3
         [Header("Refs")]
         [SerializeField] private SlotItemView _itemPrefab;
         [SerializeField] private RectTransform _itemsRoot;
+        [SerializeField] private ParticleSystem _selectorConfettiVFX;
+        [SerializeField] private ParticleSystem _selectorSparksVFX;
         [Header("Pool")]
         [SerializeField, Min(5)] private int _poolSize = 7;
         [SerializeField] private float _stepMultiplier = 1.2f;
@@ -56,11 +57,14 @@ namespace TASK3
             
             _targetRunning = true;
             _stopping = false;
+            _selectorSparksVFX?.Play();
         }
 
         [ContextMenu("Stop")]
         public void StopRoll()
         {
+            _selectorConfettiVFX?.gameObject.SetActive(false);
+            
             if (!_initialized) 
                 Init();
             
@@ -91,10 +95,12 @@ namespace TASK3
                 
                 if (remainForward <= _eps || _reelOffset <= _eps)
                 {
+                    _selectorSparksVFX?.Stop();
                     _reelOffset = 0f;
                     ApplyLayout();
                     _stopping = false;
                     Stopped?.Invoke();
+                    _selectorConfettiVFX?.gameObject.SetActive(true);
                     return;
                 }
 

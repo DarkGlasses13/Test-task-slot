@@ -13,6 +13,7 @@ namespace TASK3
             Model?.Set("BtnStartEnable", false);
             Model?.Set("BtnStopEnable", false);
             Model?.Set("IsSlotRunning", false);
+            Model?.Set("IsViewInitialized", false);
             Log.Debug($"{Parent.CurrentStateName} ENTER");
         }
 

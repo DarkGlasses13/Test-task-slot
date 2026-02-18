@@ -20,11 +20,20 @@ namespace TASK3
                 enabled = false;
                 return;
             }
-            
-            _view.Init();
-            _view.Stopped += OnViewStopped;
-            Model?.EventManager.AddAction("IsSlotRunningChanged", OnIsSlotRunningChanged);
-            Settings.Fsm?.Change("Idle");
+        }
+
+        [OnUpdate]
+        private void UpdateThis()
+        {
+            if (Settings.Fsm?.CurrentStateName == "Boot" && Model.GetBool("IsViewInitializedStarted") == false)
+            {
+                Model?.Set("IsViewInitializedStarted", true);
+                _view.Init();
+                _view.Stopped += OnViewStopped;
+                Model?.EventManager.AddAction("IsSlotRunningChanged", OnIsSlotRunningChanged);
+                Log.Debug("SlotDataBinder: view initialized completedly");
+                Settings.Fsm?.Invoke("ViewInitialized");
+            }
         }
 
         private void OnIsSlotRunningChanged()
